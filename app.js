@@ -1,5 +1,6 @@
 // 1. Importáljuk az Express modult
 const express = require('express');
+const cors = require('cors');
 const { connectToDatabase, models } = require('./db'); // Adatbázis modul importálása
 
 // Útvonalak importálása
@@ -8,6 +9,7 @@ const userRoutes = require('./routes/userRoutes');
 
 // 2. Létrehozzuk az alkalmazás példányát
 const app = express();
+app.use(cors());
 //middleware a JSON body-k kezeléséhez
 app.use(express.json());
 
@@ -26,6 +28,12 @@ async function initializeApp() {
 initializeApp();
 
 // 5. Útvonalak "bekötése"
+
+// Gyökér útvonal
+app.get('/', (req, res) => {
+  res.json({ message: 'A szerver sikeresen fut!' });
+});
+
 // A /tasks kezdetű kéréseket a taskRoutes kezeli
 app.use('/tasks', taskRoutes);
 // A /users kezdetű kéréseket a userRoutes kezeli
